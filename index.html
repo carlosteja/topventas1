@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPVENTAS1 | Lo mejor al mejor precio</title>
+<meta name="description" content="TOPVENTAS1: productos de calidad, buenos precios y entregas a domicilio en El Poblado, Envigado y Sabaneta.">
+<meta property="og:title" content="TOPVENTAS1">
+<meta property="og:description" content="Lo mejor al mejor precio. Entregas a domicilio en El Poblado, Envigado y Sabaneta.">
+<meta property="og:image" content="img/logo.jpg">
+<meta name="theme-color" content="#0a0414">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07030f; --bg2:#12061f; --panel:#150a26;
+  --fuchsia:#ff2bd6; --orange:#ff8a1f; --gold:#ffd23f;
+  --text:#f6efff; --muted:#c9b8e6;
+  --grad:linear-gradient(90deg,#ff2bd6 0%,#ff5a6e 35%,#ff8a1f 65%,#ffd23f 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',system-ui,-apple-system,sans-serif;
+  color:var(--text); background:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(255,43,214,.18), transparent 55%),
+    radial-gradient(ellipse at 90% 30%, rgba(255,160,30,.14), transparent 55%),
+    linear-gradient(180deg,#0a0414 0%,#07030f 100%);
+  overflow-x:hidden; line-height:1.55;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1100px,92%);margin:0 auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,.brand{font-family:'Orbitron','Poppins',sans-serif;letter-spacing:.03em}
+
+/* streak lines */
+.streaks{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.streaks span{position:absolute;height:2px;width:60vw;transform:rotate(-28deg);filter:blur(.3px);opacity:.55;
+  background:linear-gradient(90deg,transparent,var(--fuchsia),transparent);animation:streak 7s linear infinite}
+.streaks span:nth-child(2){top:55%;background:linear-gradient(90deg,transparent,var(--orange),transparent);animation-delay:-3s}
+.streaks span:nth-child(3){top:80%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation-delay:-5s;opacity:.35}
+.streaks span:nth-child(1){top:25%}
+@keyframes streak{0%{left:-70vw}100%{left:110vw}}
+
+main,header,footer,nav{position:relative;z-index:1}
+
+/* top nav */
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(7,3,15,.72);border-bottom:1px solid rgba(255,43,214,.2)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.topbar .brand{font-weight:900;font-size:1.05rem}
+.topbar ul{display:none;list-style:none;gap:22px;font-size:.92rem;color:var(--muted)}
+.topbar a:hover{color:#fff}
+@media(min-width:760px){.topbar ul{display:flex}}
+
+/* profile header */
+.profile{padding-bottom:26px}
+.cover{position:relative;width:100%;aspect-ratio:16/7;max-height:460px;overflow:hidden;background:#0a0414}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:center}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,3,15,.85) 100%)}
+.profile-body{width:min(1100px,92%);margin:-64px auto 0;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.avatar{width:128px;height:128px;border-radius:50%;padding:4px;background:var(--grad);
+  box-shadow:0 0 0 5px var(--bg),0 0 28px rgba(255,43,214,.75),0 0 60px rgba(255,170,40,.45)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.profile-body h1{margin-top:14px;font-size:clamp(1.9rem,7vw,3rem);font-weight:900;
+  filter:drop-shadow(0 0 14px rgba(255,90,150,.55))}
+.profile-body .tag{color:var(--muted);margin-top:4px;font-size:1rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.badge{font-size:.8rem;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,170,40,.45);background:rgba(255,255,255,.04)}
+@media(min-width:760px){
+  .profile-body{flex-direction:row;align-items:flex-end;text-align:left;gap:26px;margin-top:-80px}
+  .avatar{width:170px;height:170px}
+  .profile-body .info{padding-bottom:10px}
+  .badges{justify-content:flex-start}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-weight:700;
+  transition:transform .2s,box-shadow .2s}
+.btn-primary{background:var(--grad);color:#1a0620;box-shadow:0 0 22px rgba(255,80,160,.55)}
+.btn-ghost{border:1.5px solid rgba(255,210,63,.6);color:var(--gold)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(255,120,80,.8)}
+.btn svg{width:22px;height:22px;fill:currentColor}
+
+/* hero */
+.hero{padding:40px 0 30px;text-align:center}
+.hero h2{font-size:clamp(1.6rem,5.5vw,2.8rem);font-weight:900;line-height:1.2}
+.hero p{max-width:620px;margin:16px auto 26px;color:var(--muted);font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+section{padding:46px 0}
+.sec-title{text-align:center;margin-bottom:28px}
+.sec-title h2{font-size:clamp(1.4rem,4.5vw,2.1rem);font-weight:900}
+.sec-title p{color:var(--muted);margin-top:6px}
+.sec-title .line{width:90px;height:4px;border-radius:4px;background:var(--grad);margin:12px auto 0;box-shadow:0 0 14px rgba(255,90,150,.7)}
+
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{position:relative;padding:24px 20px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.08);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,120,80,.5);box-shadow:0 10px 40px rgba(255,60,160,.2)}
+.card .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:14px;
+  background:rgba(255,43,214,.12);border:1px solid rgba(255,170,40,.35);box-shadow:0 0 18px rgba(255,80,160,.25)}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+
+.zones{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.zones{grid-template-columns:repeat(3,1fr)}}
+.zone{text-align:center;padding:28px 18px;border-radius:18px;background:var(--panel);border:1px solid rgba(255,43,214,.25);
+  box-shadow:inset 0 0 30px rgba(255,43,214,.06)}
+.zone .pin{font-size:2.2rem;filter:drop-shadow(0 0 10px rgba(255,120,60,.8))}
+.zone h3{font-family:'Orbitron',sans-serif;margin-top:8px;font-size:1.15rem}
+.zone p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.delivery{margin-top:22px;text-align:center;padding:16px;border-radius:14px;border:1px dashed rgba(255,210,63,.5);color:var(--gold);font-weight:600}
+
+.contact{text-align:center}
+.contact-box{max-width:640px;margin:0 auto;padding:34px 22px;border-radius:22px;background:linear-gradient(160deg,rgba(255,43,214,.12),rgba(255,170,40,.08));
+  border:1px solid rgba(255,120,80,.35);box-shadow:0 0 50px rgba(255,60,160,.15)}
+.contact-box p{color:var(--muted);margin:10px 0 22px}
+.placeholder-note{display:inline-block;margin-top:16px;font-size:.82rem;color:var(--gold);background:rgba(255,210,63,.08);
+  border:1px solid rgba(255,210,63,.35);padding:6px 12px;border-radius:10px}
+
+footer{border-top:1px solid rgba(255,43,214,.2);padding:30px 0 90px;text-align:center;color:var(--muted);font-size:.88rem}
+footer .brand{font-size:1.2rem;font-weight:900}
+footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+
+/* floating whatsapp */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;border-radius:50%;
+  background:#25d366;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,43,214,.5),0 0 26px rgba(37,211,102,.8);
+  animation:pulse 2.2s ease-in-out infinite}
+.wa-float svg{width:34px;height:34px;fill:#fff}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="streaks" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<nav class="topbar">
+  <div class="wrap">
+    <a href="#inicio" class="brand grad-text">TOPVENTAS1</a>
+    <ul>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#cobertura">Cobertura</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 1) Encabezado tipo perfil -->
+<header class="profile" id="inicio">
+  <div class="cover">
+    <img src="img/portada.jpg" alt="Portada de TOPVENTAS1" width="1280" height="720">
+  </div>
+  <div class="profile-body">
+    <div class="avatar">
+      <img src="img/logo.jpg" alt="Logo de TOPVENTAS1" width="1024" height="1024">
+    </div>
+    <div class="info">
+      <h1 class="grad-text">TOPVENTAS1</h1>
+      <p class="tag">🚀 Lo mejor al mejor precio · Ventas en línea</p>
+      <div class="badges">
+        <span class="badge">📍 El Poblado · Envigado · Sabaneta</span>
+        <span class="badge">🏠 Entregas a domicilio</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 2) Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <h2>Tu compra ganadora <span class="grad-text">empieza aquí</span> 🏆</h2>
+      <p>Productos de calidad, atención rápida y envíos a domicilio. Escríbenos por WhatsApp y te asesoramos sin compromiso.</p>
+      <div class="cta">
+        <!-- WHATSAPP: reemplaza el enlace https://wa.me/ por https://wa.me/57XXXXXXXXXX (57 + número de 10 dígitos, sin espacios ni +) -->
+        <a class="btn btn-primary" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7.9-1.9c1.8 1 3.9 1.5 6.1 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.7 1.1 1.2-4.5-.3-.4a9.7 9.7 0 0 1-1.6-5.4c0-5.5 4.5-9.9 10-9.9s10 4.4 10 9.9-4.4 10.9-8.9 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1a11.3 11.3 0 0 0 4.4 3.9c1.6.7 2.3.7 3.1.6.5-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.3-.2-.6-.4z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#productos">Ver lo que ofrecemos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) Productos y servicios -->
+  <section id="productos">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Productos y <span class="grad-text">servicios</span></h2>
+        <p>Todo pensado para que compres fácil y seguro.</p>
+        <div class="line"></div>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="ico">✨</div><h3>Productos de calidad</h3><p>Seleccionamos productos que cumplen con lo que prometen.</p></article>
+        <article class="card"><div class="ico">💸</div><h3>Buenos precios</h3><p>Lo mejor al mejor precio, sin pagar de más.</p></article>
+        <article class="card"><div class="ico">🚀</div><h3>Entrega rápida</h3><p>Entregas a domicilio para que recibas tu pedido pronto.</p></article>
+        <article class="card"><div class="ico">💬</div><h3>Asesoría personalizada</h3><p>Te ayudamos a elegir lo que necesitas, sin compromiso.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) Cobertura -->
+  <section id="cobertura">
+    <div class="wrap">
+      <div class="sec-title">
+        <h2>Nuestra <span class="grad-text">cobertura</span></h2>
+        <p>Llegamos hasta tu puerta.</p>
+        <div class="line"></div>
+      </div>
+      <div class="zones">
+        <div class="zone"><div class="pin">📍</div><h3>El Poblado</h3><p>Medellín</p></div>
+        <div class="zone"><div class="pin">📍</div><h3>Envigado</h3><p>Antioquia</p></div>
+        <div class="zone"><div class="pin">📍</div><h3>Sabaneta</h3><p>Antioquia</p></div>
+      </div>
+      <div class="delivery">🏠 Entregas a domicilio en El Poblado, Envigado y Sabaneta</div>
+    </div>
+  </section>
+
+  <!-- 5) Contacto -->
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>¿Listo para <span class="grad-text">comprar</span>?</h2>
+        <p>Escríbenos por WhatsApp y con gusto te atendemos.</p>
+        <!-- WHATSAPP: reemplaza el enlace https://wa.me/ por https://wa.me/57XXXXXXXXXX (57 + número de 10 dígitos, sin espacios ni +) -->
+        <a class="btn btn-primary" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7.9-1.9c1.8 1 3.9 1.5 6.1 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.7 1.1 1.2-4.5-.3-.4a9.7 9.7 0 0 1-1.6-5.4c0-5.5 4.5-9.9 10-9.9s10 4.4 10 9.9-4.4 10.9-8.9 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1a11.3 11.3 0 0 0 4.4 3.9c1.6.7 2.3.7 3.1.6.5-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.3-.2-.6-.4z"/></svg>
+          Contactar por WhatsApp
+        </a>
+        <br>
+        <span class="placeholder-note">⚠️ Número de WhatsApp pendiente por configurar</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 6) Pie de página -->
+<footer>
+  <div class="wrap">
+    <div class="brand grad-text">TOPVENTAS1</div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#cobertura">Cobertura</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <p>📍 Cobertura: El Poblado, Envigado y Sabaneta · Entregas a domicilio</p>
+    <p style="margin-top:8px">© 2026 TOPVENTAS1. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp -->
+<!-- WHATSAPP: reemplaza el enlace https://wa.me/ por https://wa.me/57XXXXXXXXXX (57 + número de 10 dígitos, sin espacios ni +) -->
+<a class="wa-float" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7.9-1.9c1.8 1 3.9 1.5 6.1 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.7 1.1 1.2-4.5-.3-.4a9.7 9.7 0 0 1-1.6-5.4c0-5.5 4.5-9.9 10-9.9s10 4.4 10 9.9-4.4 10.9-8.9 10.9zm5.5-7.4c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1a11.3 11.3 0 0 0 4.4 3.9c1.6.7 2.3.7 3.1.6.5-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.3-.2-.6-.4z"/></svg>
+</a>
+</body>
+</html>
